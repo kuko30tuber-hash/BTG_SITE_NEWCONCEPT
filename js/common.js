@@ -22,6 +22,7 @@ BTG.renderNav = function(activePage) {
     { id: 'lineups',   label: 'Driver Lineups', href: 'lineups.html' },
     { id: 'teams',     label: 'Teams',     href: 'teams.html' },
     { id: 'race-weekend', label: 'Race Weekend', href: 'race-weekend.html' },
+    { id: 'live',      label: 'Live Timing', href: 'live-timing.html' },
     { id: 'calendar', label: 'Calendar', href: 'calendar.html' },
     { id: 'dashboard', label: 'Dashboard', href: 'BTG_DriverAttributes.html' },
     { id: 'radio',     label: 'Radio Creator', href: 'radio-creator.html' },
@@ -53,6 +54,7 @@ BTG.PAGE_TITLES = {
   drivers: 'Drivers',
   teams: 'Teams',
   lineups: 'Driver Lineups',
+  live: 'Live Timing',
   calendar: 'Race Calendar',
   news: 'Latest News'
 };

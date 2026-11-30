@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BeTheGrid — Live Timing</title>
+<link rel="icon" type="image/x-icon" href="logos/BTG.ico">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/f1-theme.css?v=12">
+<style>
+.lt-wrap { max-width: 1600px; margin: 0 auto; padding: 0 24px 40px; }
+.lt-next { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.lt-card { position: relative; display: flex; align-items: center; gap: 14px; min-height: 96px; padding: 14px 18px; border-radius: 10px; overflow: hidden; color: #fff; text-decoration: none;
+  background: #1f1f27 center / cover no-repeat; border: 1px solid rgba(255,255,255,.08); transition: border-color .2s, transform .2s; }
+.lt-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(21,21,30,.97) 35%, rgba(21,21,30,.6)); }
+.lt-card:hover { border-color: rgba(255,255,255,.35); transform: translateY(-2px); }
+.lt-card > * { position: relative; }
+.lt-card__ser { flex: none; font: 700 12px 'Titillium Web', sans-serif; letter-spacing: .08em; padding: 4px 10px; border-radius: 999px; background: #e10600; }
+.lt-card__txt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.lt-card__k { font: 700 11px 'Titillium Web', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.lt-card__gp { font: 700 17px 'Formula1', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lt-card__meta { display: flex; align-items: center; gap: 6px; font: 600 13px 'Titillium Web', sans-serif; color: rgba(255,255,255,.75); }
+.lt-card__meta img { width: 20px; height: 14px; object-fit: cover; border-radius: 2px; }
+.lt-card .ic-arrow-right { margin-left: auto; flex: none; opacity: .6; }
+.lt-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+.lt-live { display: inline-flex; align-items: center; gap: 8px; font: 700 12px 'Titillium Web', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+.lt-live i { width: 8px; height: 8px; border-radius: 50%; background: #e10600; animation: ltPulse 1.6s infinite; }
+@keyframes ltPulse { 0% { box-shadow: 0 0 0 0 rgba(225,6,0,.6); } 70% { box-shadow: 0 0 0 8px rgba(225,6,0,0); } 100% { box-shadow: 0 0 0 0 rgba(225,6,0,0); } }
+.lt-open { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); color: #fff; text-decoration: none;
+  font: 700 13px 'Titillium Web', sans-serif; }
+.lt-open:hover { border-color: #fff; }
+.lt-frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0b0b10; height: max(640px, calc(100vh - 170px)); }
+.lt-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 700px) { .lt-wrap { padding: 0 10px 30px; } .lt-frame { height: 80vh; border-radius: 8px; } }
+</style>
+</head>
+<body data-page="live">
+
+<nav class="btg-nav" id="btg-nav"></nav>
+
+<div class="lt-wrap">
+  <div class="lt-next" id="lt-next"></div>
+  <div class="lt-bar">
+    <span class="lt-live"><i></i>Broadcast 24 live timing</span>
+    <a class="lt-open" id="lt-open" target="_blank" rel="noopener">Open full screen</a>
+  </div>
+  <div class="lt-frame">
+    <iframe id="lt-iframe" title="Broadcast 24 live timing" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+  </div>
+</div>
+
+<div class="tfg-attrib">UI by <a href="https://www.patreon.com/c/TFGTools" target="_blank" rel="noopener">TFGTools</a></div>
+
+<script src="js/common.js?v=f1-theme-5"></script>
+<script src="teams/f1.js?v=tba-1"></script>
+<script src="js/db-cache.js?v=20261117-profile-team-16"></script>
+<script src="js/circuits.js"></script>
+<script>
+(function () {
+  'use strict';
+  /* Live timing by Broadcast 24 (separate app, embedded as-is). */
+  var LIVE_URL = 'https://broadcast24-live-timing.carlcj-visnen275.workers.dev/';
+  document.getElementById('lt-iframe').src = LIVE_URL;
+  var open = document.getElementById('lt-open');
+  open.href = LIVE_URL;
+  open.innerHTML = 'Open full screen ' + BTG.icon('arrow-right', 14);
+
+  function str(v) { return v == null ? '' : String(v); }
+  function fmtDate(d) {
+    if (!d) return '';
+    var t = new Date(d + 'T12:00:00Z');
+    return isNaN(t) ? d : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  /* Next unfinished round for each series in its latest season. */
+  BTG.DBCache.init().then(function (D) {
+    var host = document.getElementById('lt-next');
+    if (!D || !D.races) return;
+    var done = {};
+    (D.race_results || []).forEach(function (r) { done[r.race_id] = true; });
+    (D.race_sprints || []).forEach(function (r) { done[r.race_id] = true; });
+    var latest = {};
+    (D.race_seasons || []).forEach(function (s) { if (!latest[s.series_id] || Number(s.year) > Number(latest[s.series_id].year)) latest[s.series_id] = s; });
+    var order = ['F1', 'F2', 'F3'];
+    var cards = Object.keys(latest).sort(function (a, b) { var i = order.indexOf(a), j = order.indexOf(b); return (i < 0 ? 9 : i) - (j < 0 ? 9 : j) || (a < b ? -1 : 1); }).map(function (ser) {
+      var s = latest[ser];
+      var races = D.races.filter(function (r) { return r.season_id === s.season_id; }).sort(function (a, b) { return a.round_number - b.round_number; });
+      var idx = races.findIndex(function (r) { return !done[r.race_id]; });
+      if (idx < 0) return '';
+      var r = races[idx], c = BTG.circuitBySlug ? BTG.circuitBySlug(r.circuit) : null;
+      var img = c && c.img ? 'tracks/' + encodeURIComponent(c.img) + '.webp' : '';
+      var flag = c && c.flag ? '<img src="Flags/' + c.flag + '.svg" alt="">' : '';
+      var gp = r.circuit && BTG.gpNameFor ? BTG.gpNameFor(r.circuit, r.format) : str(r.name);
+      var place = (str(r.country) || str(r.circuit)).replace(/([a-z])([A-Z])/g, '$1 $2');
+      return '<a class="lt-card" href="race-weekend.html?series=' + encodeURIComponent(ser) + '&season=' + encodeURIComponent(s.year) + '&round=' + (idx + 1) + '"' + (img ? ' style="background-image:url(' + img + ')"' : '') + '>'
+        + '<span class="lt-card__ser">' + BTG.esc(ser) + '</span>'
+        + '<span class="lt-card__txt"><span class="lt-card__k">Next session &middot; Round ' + (idx + 1) + '</span>'
+        + '<span class="lt-card__gp">' + BTG.esc(gp) + '</span>'
+        + '<span class="lt-card__meta">' + flag + BTG.esc(place) + (r.race_date ? ' &middot; ' + BTG.esc(fmtDate(str(r.race_date).slice(0, 10))) : '') + '</span></span>'
+        + BTG.icon('arrow-right', 18)
+        + '</a>';
+    }).join('');
+    host.innerHTML = cards;
+    if (!cards) host.style.display = 'none';
+  });
+})();
+</script>
+</body>
+</html>
