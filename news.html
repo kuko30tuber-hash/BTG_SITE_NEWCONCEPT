@@ -6,7 +6,7 @@
 <title>BeTheGrid — News</title>
 <link rel="icon" type="image/x-icon" href="logos/BTG.ico">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="css/f1-theme.css?v=8">
+<link rel="stylesheet" href="css/f1-theme.css?v=11">
 </head>
 <body data-page="news">
 
@@ -313,13 +313,14 @@
 
   function teaserCard(a, idx) {
     var img = newsImage(a.image);
-    return '<div class="nf-teaser" data-idx="' + idx + '" role="button" tabindex="0">'
-      + (img ? '<img src="' + attr(img) + '" alt="' + attr(a.title || '') + '" loading="lazy" onload="BTGNewsImg(this)" onerror="this.classList.add(\'img-missing\')">' : '')
+    var tags = a.tags || [], series = tags[0] || '', tag = tags[1] || '';
+    var date = String(a.meta || '').replace(/^Published:\s*/i, '');
+    return '<div class="nf-teaser nf-teaser--card" data-idx="' + idx + '" role="button" tabindex="0">'
+      + '<div class="nf-tmedia">' + (img ? '<img src="' + attr(img) + '" alt="' + attr(a.title || '') + '" loading="lazy" onerror="this.classList.add(\'img-missing\')">' : '') + '</div>'
       + '<div class="nf-tbody">'
-      +   '<div class="nf-tags">' + (a.tags || []).slice(0, 3).map(function(t){ return '<span class="nf-pill">' + esc(t) + '</span>'; }).join('') + '</div>'
+      +   ((series || tag) ? '<div class="nf-tline">' + (series ? '<b>' + esc(series) + '</b>' : '') + (tag ? '<span>' + esc(tag) + '</span>' : '') + '</div>' : '')
       +   '<h3>' + esc(a.title) + '</h3>'
-      +   (a.meta ? '<div class="nf-meta">' + esc(a.meta) + '</div>' : '')
-      +   '<p class="nf-snippet">' + esc(extractSnippet(a.body)) + '</p>'
+      +   (date ? '<div class="nf-tdate">' + esc(date) + '</div>' : '')
       + '</div></div>';
   }
 

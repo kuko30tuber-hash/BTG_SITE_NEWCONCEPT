@@ -505,3 +505,20 @@ body[data-page="news-writer"] .f1-footer { display: none; }
 .nf-feature.is-portrait .nf-snippet--long { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
 @media (min-width: 1200px) { .nf-feature.is-portrait .nf-snippet--long { -webkit-line-clamp: 8; } }
 .f1-util__support .ic { margin-right: 5px; } .donate-btn-icon .ic { display: block; }
+
+/* News: cards under the top 3 — image on top, crop to the top, series + tag, date */
+.nf-teasers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.nf-teaser--card { display: flex !important; flex-direction: column; padding: 0; overflow: hidden; border-radius: 10px; }
+.nf-teaser--card .nf-tmedia { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0b0b10; border-bottom: 3px solid #e10600; }
+.nf-teaser--card .nf-tmedia img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; aspect-ratio: auto !important; object-fit: cover !important; object-position: center top; border: 0; transition: transform .35s ease; }
+.nf-teaser--card:hover .nf-tmedia img { transform: scale(1.04); }
+.nf-teaser--card .nf-tbody { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 16px; flex: 1; }
+.nf-tline { display: flex; align-items: center; gap: 8px; min-width: 0; font: 700 11px 'Titillium Web', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.6); white-space: nowrap; overflow: hidden; }
+.nf-tline b { color: #e10600; }
+.nf-tline span { overflow: hidden; text-overflow: ellipsis; }
+.nf-tline b + span::before { content: "·"; margin-right: 8px; color: rgba(255,255,255,.35); }
+.nf-teaser--card h3 { margin: 0; font: 700 17px/1.25 'Formula1', sans-serif; text-transform: none; color: #fff;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.nf-tdate { margin-top: auto; font: 600 12px 'Titillium Web', sans-serif; color: rgba(255,255,255,.5); }
+@media (max-width: 1100px) { .nf-teasers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .nf-teasers { grid-template-columns: 1fr; } }
