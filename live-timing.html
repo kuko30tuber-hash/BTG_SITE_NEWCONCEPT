@@ -10,28 +10,134 @@
 <style>
 .lt-wrap { max-width: 1600px; margin: 0 auto; padding: 0 24px 40px; }
 .lt-next { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 18px; }
-.lt-card { position: relative; display: flex; align-items: center; gap: 14px; min-height: 96px; padding: 14px 18px; border-radius: 10px; overflow: hidden; color: #fff; text-decoration: none;
+.lt-next[hidden] { display: none; }
+.lt-ncard { position: relative; display: flex; align-items: center; gap: 14px; min-height: 92px; padding: 14px 18px; border-radius: 10px; overflow: hidden; color: #fff; text-decoration: none;
   background: #1f1f27 center / cover no-repeat; border: 1px solid rgba(255,255,255,.08); transition: border-color .2s, transform .2s; }
-.lt-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(21,21,30,.97) 35%, rgba(21,21,30,.6)); }
-.lt-card:hover { border-color: rgba(255,255,255,.35); transform: translateY(-2px); }
-.lt-card > * { position: relative; }
-.lt-card__ser { flex: none; font: 700 12px 'Titillium Web', sans-serif; letter-spacing: .08em; padding: 4px 10px; border-radius: 999px; background: #e10600; }
-.lt-card__txt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.lt-card__k { font: 700 11px 'Titillium Web', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
-.lt-card__gp { font: 700 17px 'Formula1', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lt-card__meta { display: flex; align-items: center; gap: 6px; font: 600 13px 'Titillium Web', sans-serif; color: rgba(255,255,255,.75); }
-.lt-card__meta img { width: 20px; height: 14px; object-fit: cover; border-radius: 2px; }
-.lt-card .ic-arrow-right { margin-left: auto; flex: none; opacity: .6; }
-.lt-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
-.lt-live { display: inline-flex; align-items: center; gap: 8px; font: 700 12px 'Titillium Web', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.75); }
-.lt-live i { width: 8px; height: 8px; border-radius: 50%; background: #e10600; animation: ltPulse 1.6s infinite; }
+.lt-ncard::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(21,21,30,.97) 35%, rgba(21,21,30,.6)); }
+.lt-ncard:hover { border-color: rgba(255,255,255,.35); transform: translateY(-2px); }
+.lt-ncard > * { position: relative; }
+.lt-ncard__ser { flex: none; font: 700 12px 'Titillium Web', sans-serif; letter-spacing: .08em; padding: 4px 10px; border-radius: 999px; background: #e10600; }
+.lt-ncard__txt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.lt-ncard__k { font: 700 11px 'Titillium Web', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.lt-ncard__gp { font: 700 17px 'Formula1', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lt-ncard__meta { display: flex; align-items: center; gap: 6px; font: 600 13px 'Titillium Web', sans-serif; color: rgba(255,255,255,.75); }
+.lt-ncard__meta img { width: 20px; height: 14px; object-fit: cover; border-radius: 2px; }
+.lt-ncard .ic-arrow-right { margin-left: auto; flex: none; opacity: .6; }
+
+/* session header */
+.lt-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; background: #1f1f27; border: 1px solid rgba(255,255,255,.08); border-radius: 12px 12px 0 0; overflow: hidden; }
+.lt-head__ev { display: flex; align-items: center; gap: 16px; padding: 18px 22px; position: relative; }
+.lt-head__ev::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: #e10600; }
+.lt-head__ev h2 { margin: 0; font: 700 26px/1 'Formula1', sans-serif; text-transform: uppercase; }
+.lt-head__ev small { display: block; margin-top: 5px; font: 700 12px 'Titillium Web', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.lt-conn { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px; border-radius: 999px; font: 700 11px 'Titillium Web', sans-serif; letter-spacing: .14em; text-transform: uppercase; background: rgba(255,255,255,.07); }
+.lt-conn i { width: 8px; height: 8px; border-radius: 50%; background: #6b6b75; }
+.lt-conn.on i { background: #e10600; animation: ltPulse 1.6s infinite; }
 @keyframes ltPulse { 0% { box-shadow: 0 0 0 0 rgba(225,6,0,.6); } 70% { box-shadow: 0 0 0 8px rgba(225,6,0,0); } 100% { box-shadow: 0 0 0 0 rgba(225,6,0,0); } }
-.lt-open { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); color: #fff; text-decoration: none;
-  font: 700 13px 'Titillium Web', sans-serif; }
-.lt-open:hover { border-color: #fff; }
-.lt-frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0b0b10; height: max(640px, calc(100vh - 170px)); }
-.lt-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
-@media (max-width: 700px) { .lt-wrap { padding: 0 10px 30px; } .lt-frame { height: 80vh; border-radius: 8px; } }
+.lt-stats { display: flex; }
+.lt-stat { display: flex; flex-direction: column; justify-content: center; padding: 0 24px; border-left: 1px solid rgba(255,255,255,.08); min-width: 110px; }
+.lt-stat > span { font: 700 10px 'Titillium Web', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.lt-stat div { display: flex; align-items: baseline; gap: 5px; }
+.lt-stat b { font: 700 24px 'Formula1', sans-serif; }
+.lt-stat div span { font: 600 13px 'Titillium Web', sans-serif; color: rgba(255,255,255,.55); }
+.lt-flag { display: flex; align-items: center; justify-content: center; height: 38px; font: 700 13px 'Titillium Web', sans-serif; letter-spacing: .18em; text-transform: uppercase; border-left: 1px solid rgba(255,255,255,.08); border-right: 1px solid rgba(255,255,255,.08); }
+.lt-flag.green { background: #0f7a3d; } .lt-flag.yellow { background: #f5b400; color: #15151e; } .lt-flag.red { background: #e10600; } .lt-flag.off { background: #2a2a33; color: rgba(255,255,255,.75); }
+.lt-flag.chq { background: repeating-conic-gradient(#fff 0 25%, #15151e 0 50%) 0 0 / 16px 16px; }
+.lt-flag.chq span { background: #15151e; padding: 4px 14px; border-radius: 4px; }
+
+/* tabs */
+.lt-tabs { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 0 22px; background: #1a1a22; border: 1px solid rgba(255,255,255,.08); border-top: 0; }
+.lt-groups { display: flex; gap: 26px; }
+.lt-groups button, .lt-sub button { background: none; border: 0; cursor: pointer; color: rgba(255,255,255,.6); font: 700 15px 'Titillium Web', sans-serif; }
+.lt-groups button { padding: 14px 2px 12px; border-bottom: 3px solid transparent; display: inline-flex; align-items: center; gap: 8px; }
+.lt-groups button.on, .lt-groups button:hover { color: #fff; } .lt-groups button.on { border-bottom-color: #e10600; }
+.lt-sub { display: flex; gap: 6px; padding: 10px 0; flex-wrap: wrap; }
+.lt-sub button { height: 32px; padding: 0 14px; border-radius: 999px; font-size: 13px; border: 1px solid rgba(255,255,255,.14); }
+.lt-sub button:hover { color: #fff; border-color: rgba(255,255,255,.4); }
+.lt-sub button.on { background: #fff; color: #15151e; border-color: #fff; }
+
+/* table */
+.lt-main { border: 1px solid rgba(255,255,255,.08); border-top: 0; border-radius: 0 0 12px 12px; background: #15151e; overflow: hidden; }
+.lt-main.is-compare { display: grid; grid-template-columns: minmax(320px, 420px) minmax(0, 1fr); }
+#lt-table { overflow-x: auto; }
+.lt-tbl { width: 100%; border-collapse: collapse; font: 600 14px 'Titillium Web', sans-serif; white-space: nowrap; }
+.lt-tbl thead th { position: sticky; top: 0; z-index: 1; background: #1f1f27; padding: 0 10px; height: 40px; text-align: center; font: 700 11px 'Titillium Web', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.lt-tbl thead th.lt-th-id { text-align: left; padding-left: 18px; }
+.lt-tbl th button { background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.lt-tbl th button:hover, .lt-tbl th button.on { color: #fff; }
+.lt-tbl tbody tr { border-top: 1px solid rgba(255,255,255,.05); transition: background .15s; }
+.lt-tbl tbody tr:nth-child(even) { background: rgba(255,255,255,.018); }
+.lt-tbl tbody tr:hover { background: rgba(255,255,255,.04); }
+.lt-tbl td { padding: 6px 10px; text-align: center; color: #e8e8ee; height: 48px; }
+.lt-tbl tr.is-ret td { color: rgba(255,255,255,.45); }
+.lt-tbl tr.is-ret .lt-ph img { filter: grayscale(1); opacity: .6; }
+.lt-tbl.is-pick tbody tr { cursor: pointer; }
+.lt-tbl tr.is-sel { background: rgba(225,6,0,.14) !important; box-shadow: inset 3px 0 0 #e10600; }
+.lt-id { text-align: left !important; display: flex; align-items: center; gap: 10px; padding-left: 14px !important; min-width: 260px; }
+.lt-pos { width: 26px; text-align: right; font: 700 17px 'Formula1', sans-serif; color: #fff; }
+.lt-bar { width: 4px; height: 26px; border-radius: 2px; background: var(--team); flex: none; }
+.lt-ph { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; flex: none; background: color-mix(in oklab, var(--team) 55%, #15151e); display: flex; }
+.lt-ph img { width: 100% !important; height: 100% !important; object-fit: cover; object-position: top; border-radius: 0 !important; }
+.lt-name { display: flex; flex-direction: column; line-height: 1.05; min-width: 0; }
+.lt-name small { font: 400 12px 'Titillium Web', sans-serif; color: rgba(255,255,255,.6); }
+.lt-name b { font: 700 15px 'Formula1', sans-serif; text-transform: uppercase; color: #fff; }
+.lt-logo { margin-left: auto; width: 26px; height: 26px; border-radius: 50%; background: #23232c; display: flex; align-items: center; justify-content: center; flex: none; }
+.lt-logo img { max-width: 72%; max-height: 72%; object-fit: contain; }
+.lt-pill { display: inline-block; min-width: 74px; padding: 3px 8px; border-radius: 5px; background: #23232c; font: 700 13px 'Titillium Web', sans-serif; font-variant-numeric: tabular-nums; }
+.lt-pill.purple { background: #7c3aed; color: #fff; } .lt-pill.green { background: #15803d; color: #fff; } .lt-pill.yellow { background: rgba(245,180,0,.16); color: #f5b400; } .lt-pill.dim { color: rgba(255,255,255,.35); }
+.lt-flagtxt { font: 700 12px 'Titillium Web', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.lt-flagtxt.red { color: #ef4444; } .lt-flagtxt.yellow { color: #f5b400; }
+.lt-dim { color: rgba(255,255,255,.4); } .lt-small { font-size: 12px; margin: 8px 0 0; }
+.lt-move { display: inline-flex; align-items: center; gap: 2px; font-weight: 700; } .lt-move.up { color: #22c55e; } .lt-move.down { color: #ef4444; }
+.lt-tyre { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.lt-tyre i { width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--tc); display: inline-flex; align-items: center; justify-content: center; font: 700 11px 'Formula1', sans-serif; font-style: normal; color: var(--tc); background: #15151e; }
+.lt-tyre small { font-size: 11px; color: rgba(255,255,255,.5); }
+.lt-seg { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; min-width: 80px; }
+.lt-seg i { display: block; width: 100%; height: 5px; border-radius: 3px; background: #33333d; }
+.lt-seg.purple i { background: #7c3aed; } .lt-seg.green i { background: #22c55e; } .lt-seg.yellow i { background: #f5b400; } .lt-seg.dim { color: rgba(255,255,255,.35); }
+.lt-wear { display: inline-flex; align-items: center; gap: 8px; } .lt-wear span { width: 90px; height: 6px; border-radius: 3px; background: #2a2a33; overflow: hidden; } .lt-wear span i { display: block; height: 100%; }
+.lt-stint { display: inline-block; margin: 0 3px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--tc); color: var(--tc); font-size: 11px; font-weight: 700; }
+.lt-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 70px 20px; color: rgba(255,255,255,.6); }
+.lt-empty .ic { color: #e10600; } .lt-empty b { font: 700 20px 'Formula1', sans-serif; color: #fff; } .lt-empty span { max-width: 440px; }
+.lt-empty--sm { padding: 50px 20px; }
+
+/* compare */
+#lt-compare { padding: 20px; border-left: 1px solid rgba(255,255,255,.08); }
+.lt-interval { margin-bottom: 14px; font: 700 12px 'Titillium Web', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.lt-interval b { font: 700 22px 'Formula1', sans-serif; color: #fff; letter-spacing: 0; margin-left: 8px; }
+.lt-cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.lt-card { background: #1f1f27; border-radius: 12px; overflow: hidden; border-top: 4px solid var(--team); }
+.lt-card header { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: linear-gradient(90deg, color-mix(in oklab, var(--team) 30%, #1f1f27), #1f1f27); }
+.lt-card__ph { width: 54px; height: 54px; border-radius: 50%; overflow: hidden; flex: none; background: color-mix(in oklab, var(--team) 55%, #15151e); display: flex; }
+.lt-card__ph img { width: 100% !important; height: 100% !important; object-fit: cover; object-position: top; border-radius: 0 !important; }
+.lt-card header b { display: block; font: 700 17px 'Formula1', sans-serif; } .lt-card header small { color: rgba(255,255,255,.65); font-size: 12px; }
+.lt-ms { padding: 6px 16px 14px; }
+.lt-m { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+.lt-m span { font: 700 11px 'Titillium Web', sans-serif; letter-spacing: .12em; color: rgba(255,255,255,.55); } .lt-m b { font-weight: 700; }
+.lt-tele { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 14px 16px 0; align-items: end; }
+.lt-speed b { font: 700 44px/1 'Formula1', sans-serif; } .lt-speed span, .lt-gear span { display: block; font: 700 11px 'Titillium Web', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.lt-gear { text-align: center; } .lt-gear b { font: 700 32px/1 'Formula1', sans-serif; color: var(--team); }
+.lt-rpm { grid-column: 1 / -1; } .lt-rpm span { font-size: 12px; color: rgba(255,255,255,.65); }
+.lt-rpm i { display: block; height: 8px; border-radius: 4px; background: #2a2a33; overflow: hidden; margin-top: 4px; } .lt-rpm em { display: block; height: 100%; background: linear-gradient(90deg, #22c55e, #f5b400 70%, #ef4444); }
+
+.lt-note { min-height: 18px; margin: 10px 2px 0; font-size: 12px; color: rgba(255,255,255,.5); }
+/* minimap panel */
+.lt-map { margin-top: 18px; background: #1f1f27; border: 1px solid rgba(255,255,255,.08); border-radius: 12px; overflow: hidden; }
+.lt-map__h { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 14px 20px; background: none; border: 0; color: #fff; cursor: pointer; font: 700 15px 'Formula1', sans-serif; text-transform: uppercase; }
+.lt-map__h .ic { transition: transform .2s; } .lt-map.is-open .lt-map__h .ic { transform: rotate(180deg); }
+.lt-map__b { display: none; padding: 0 20px 20px; } .lt-map.is-open .lt-map__b { display: block; }
+.lt-map__b img { display: none; max-width: 100%; max-height: 520px; margin: 0 auto; border-radius: 8px; } .lt-map.has-map .lt-map__b img { display: block; }
+#lt-map-note { text-align: center; font-size: 13px; color: rgba(255,255,255,.55); margin-top: 10px; }
+
+@media (max-width: 1000px) {
+  .lt-head { grid-template-columns: 1fr; } .lt-stats { border-top: 1px solid rgba(255,255,255,.08); } .lt-stat { flex: 1; padding: 10px 16px; min-width: 0; } .lt-stat:first-child { border-left: 0; }
+  .lt-main.is-compare { grid-template-columns: 1fr; } #lt-compare { border-left: 0; border-top: 1px solid rgba(255,255,255,.08); }
+}
+@media (max-width: 700px) {
+  .lt-wrap { padding: 0 8px 30px; } .lt-head__ev { padding: 14px 16px; } .lt-head__ev h2 { font-size: 20px; }
+  .lt-stat b { font-size: 18px; } .lt-tabs { padding: 0 12px; } .lt-groups { gap: 16px; }
+  .lt-id { min-width: 190px; gap: 7px; } .lt-ph { width: 28px; height: 28px; } .lt-name b { font-size: 13px; } .lt-logo { display: none; }
+}
 </style>
 </head>
 <body data-page="live">
@@ -40,13 +146,30 @@
 
 <div class="lt-wrap">
   <div class="lt-next" id="lt-next"></div>
-  <div class="lt-bar">
-    <span class="lt-live"><i></i>Broadcast 24 live timing</span>
-    <a class="lt-open" id="lt-open" target="_blank" rel="noopener">Open full screen</a>
+
+  <section class="lt-head">
+    <div class="lt-head__ev"><div><h2 id="lt-event">Live timing</h2><small id="lt-stage">Waiting for session</small></div><span class="lt-conn off" id="lt-conn"><i></i>Offline</span></div>
+    <div class="lt-stats">
+      <div class="lt-stat"><span id="lt-lap-k">Lap</span><div id="lt-lap"><b>—</b></div></div>
+      <div class="lt-stat"><span>Running</span><div id="lt-cars"><b>—</b></div></div>
+      <div class="lt-stat"><span>Track temp</span><div id="lt-temp"><b>—</b></div></div>
+    </div>
+  </section>
+  <div class="lt-flag off" id="lt-flag"><span>Waiting for game</span></div>
+  <nav class="lt-tabs">
+    <div class="lt-groups"><button data-group="leader" class="on">Leaderboard</button><button data-group="tracker">Driver tracker</button></div>
+    <div class="lt-sub" id="lt-sub"></div>
+  </nav>
+  <div class="lt-main" id="lt-main">
+    <div id="lt-table"></div>
+    <div id="lt-compare" hidden></div>
   </div>
-  <div class="lt-frame">
-    <iframe id="lt-iframe" title="Broadcast 24 live timing" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
-  </div>
+  <p class="lt-note" id="lt-note"></p>
+
+  <section class="lt-map is-open" id="lt-map">
+    <button class="lt-map__h" id="lt-map-toggle" type="button"><span>Track map</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="lt-map__b"><img id="lt-map-img" alt="Live track minimap"><p id="lt-map-note"></p></div>
+  </section>
 </div>
 
 <div class="tfg-attrib">UI by <a href="https://www.patreon.com/c/TFGTools" target="_blank" rel="noopener">TFGTools</a></div>
@@ -55,16 +178,10 @@
 <script src="teams/f1.js?v=tba-1"></script>
 <script src="js/db-cache.js?v=20261117-profile-team-16"></script>
 <script src="js/circuits.js"></script>
+<script src="js/live-timing.js?v=1"></script>
 <script>
 (function () {
   'use strict';
-  /* Live timing by Broadcast 24 (separate app, embedded as-is). */
-  var LIVE_URL = 'https://broadcast24-live-timing.carlcj-visnen275.workers.dev/';
-  document.getElementById('lt-iframe').src = LIVE_URL;
-  var open = document.getElementById('lt-open');
-  open.href = LIVE_URL;
-  open.innerHTML = 'Open full screen ' + BTG.icon('arrow-right', 14);
-
   function str(v) { return v == null ? '' : String(v); }
   function fmtDate(d) {
     if (!d) return '';
@@ -92,11 +209,11 @@
       var flag = c && c.flag ? '<img src="Flags/' + c.flag + '.svg" alt="">' : '';
       var gp = r.circuit && BTG.gpNameFor ? BTG.gpNameFor(r.circuit, r.format) : str(r.name);
       var place = (str(r.country) || str(r.circuit)).replace(/([a-z])([A-Z])/g, '$1 $2');
-      return '<a class="lt-card" href="race-weekend.html?series=' + encodeURIComponent(ser) + '&season=' + encodeURIComponent(s.year) + '&round=' + (idx + 1) + '"' + (img ? ' style="background-image:url(' + img + ')"' : '') + '>'
-        + '<span class="lt-card__ser">' + BTG.esc(ser) + '</span>'
-        + '<span class="lt-card__txt"><span class="lt-card__k">Next session &middot; Round ' + (idx + 1) + '</span>'
-        + '<span class="lt-card__gp">' + BTG.esc(gp) + '</span>'
-        + '<span class="lt-card__meta">' + flag + BTG.esc(place) + (r.race_date ? ' &middot; ' + BTG.esc(fmtDate(str(r.race_date).slice(0, 10))) : '') + '</span></span>'
+      return '<a class="lt-ncard" href="race-weekend.html?series=' + encodeURIComponent(ser) + '&season=' + encodeURIComponent(s.year) + '&round=' + (idx + 1) + '"' + (img ? ' style="background-image:url(' + img + ')"' : '') + '>'
+        + '<span class="lt-ncard__ser">' + BTG.esc(ser) + '</span>'
+        + '<span class="lt-ncard__txt"><span class="lt-ncard__k">Next session &middot; Round ' + (idx + 1) + '</span>'
+        + '<span class="lt-ncard__gp">' + BTG.esc(gp) + '</span>'
+        + '<span class="lt-ncard__meta">' + flag + BTG.esc(place) + (r.race_date ? ' &middot; ' + BTG.esc(fmtDate(str(r.race_date).slice(0, 10))) : '') + '</span></span>'
         + BTG.icon('arrow-right', 18)
         + '</a>';
     }).join('');
