@@ -6,7 +6,7 @@
 <title>BeTheGrid — News</title>
 <link rel="icon" type="image/x-icon" href="logos/BTG.ico">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="css/f1-theme.css?v=11">
+<link rel="stylesheet" href="css/f1-theme.css?v=12">
 </head>
 <body data-page="news">
 
@@ -275,12 +275,30 @@
       + '</div>'
       + '</div>';
     c.innerHTML = html;
+    layoutTeasers(c);
     c.querySelectorAll('[data-idx]').forEach(function(el) {
       el.onclick = function() {
         var a = items[Number(el.getAttribute('data-idx'))];
         if (a) openArticle(a);
       };
     });
+  }
+
+  /* Masonry for the cards under the top 3: each card spans as many 4px rows
+     as its real height, so whole images show with no gaps (left-to-right order kept). */
+  function layoutTeasers(root) {
+    var grid = root.querySelector('.nf-teasers');
+    if (!grid) return;
+    function fit() {
+      var single = getComputedStyle(grid).gridTemplateColumns.split(' ').length < 2;
+      grid.querySelectorAll('.nf-teaser--card').forEach(function (card) {
+        if (single) { card.style.gridRowEnd = ''; return; }
+        card.style.gridRowEnd = 'span ' + Math.ceil((card.getBoundingClientRect().height + 18) / 4);
+      });
+    }
+    grid.querySelectorAll('img').forEach(function (img) { if (!img.complete) img.addEventListener('load', fit); img.addEventListener('error', fit); });
+    fit();
+    if (!window.__nfFitBound) { window.__nfFitBound = true; window.addEventListener('resize', function () { var g = document.querySelector('.nf-teasers'); if (g) layoutTeasers(document); }); }
   }
 
   function featureCard(a, idx) {

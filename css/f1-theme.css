@@ -522,3 +522,13 @@ body[data-page="news-writer"] .f1-footer { display: none; }
 .nf-tdate { margin-top: auto; font: 600 12px 'Titillium Web', sans-serif; color: rgba(255,255,255,.5); }
 @media (max-width: 1100px) { .nf-teasers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .nf-teasers { grid-template-columns: 1fr; } }
+
+/* News: whole images, no empty space — cards follow each image's shape (masonry) */
+.nf-teasers { grid-auto-rows: 4px; row-gap: 0; column-gap: 18px; align-items: start; }
+.nf-teaser--card { margin-bottom: 18px; }
+.nf-teaser--card .nf-tmedia { aspect-ratio: auto; background: none; }
+.nf-teaser--card .nf-tmedia img { position: static; display: block; width: 100% !important; height: auto !important; object-fit: fill !important; }
+.nf-teaser--card .nf-tbody { flex: none; }
+.nf-teaser--card .nf-tdate { margin-top: 0; }
+.nf-thumb { width: 96px !important; height: auto !important; max-height: none !important; aspect-ratio: auto !important; align-self: flex-start; background: none !important; object-fit: fill !important; }
+@media (max-width: 560px) { .nf-teasers { grid-auto-rows: auto; } }
