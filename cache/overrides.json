@@ -1,0 +1,29 @@
+{
+  "_readme": "Site-side additions shown until the league database has the same data. Each entry is ignored automatically once the DB has a matching row (same driver, team and from_year; contracts also match role, seats also match seat).",
+  "contracts": [
+    {
+      "entity_type": "driver",
+      "entity_name": "Lily Wiśniewska",
+      "series": "F1",
+      "team_id": 9,
+      "team_key": "stake_sauber",
+      "role": "Driving",
+      "from_year": 2025,
+      "till_year": 2025,
+      "event": "transfer",
+      "note": "Announced Dec 2026; add the real contract in the Dashboard"
+    }
+  ],
+  "driver_cars": [
+    {
+      "series": "F1",
+      "team_id": 9,
+      "team_key": "stake_sauber",
+      "team_name": "Stake Sauber",
+      "driver_name": "Lily Wiśniewska",
+      "seat": 1,
+      "from_year": 2025,
+      "till_year": 2025
+    }
+  ]
+}

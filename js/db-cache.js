@@ -1060,6 +1060,26 @@
         .then(function (r) { if (!r.ok) throw new Error('cache ' + r.status); return r.json(); })
         .then(async function (d) {
           D = d;
+          // Site-side overrides (cache/overrides.json): contracts announced but not yet in
+          // the league DB. Each one switches itself off once the DB has the same contract.
+          try {
+            var ov = await fetch('cache/overrides.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; });
+            (ov && ov.contracts || []).forEach(function (c, i) {
+              var nm = String(c.entity_name || '').toLowerCase();
+              var have = (D.contract_history || []).some(function (h) {
+                return String(h.entity_name || '').toLowerCase() === nm && String(h.team_id) === String(c.team_id)
+                  && h.role === c.role && Number(h.from_year) === Number(c.from_year);
+              });
+              if (!have) (D.contract_history = D.contract_history || []).push(Object.assign({ history_id: 'override-' + i, is_current: false, _override: true }, c));
+            });
+            (ov && ov.driver_cars || []).forEach(function (c) {
+              var nm = String(c.driver_name || '').toLowerCase();
+              var have = (D.driver_cars || []).some(function (h) {
+                return String(h.driver_name || '').toLowerCase() === nm && String(h.team_id) === String(c.team_id) && Number(h.from_year) === Number(c.from_year);
+              });
+              if (!have) (D.driver_cars = D.driver_cars || []).push(Object.assign({ _override: true }, c));
+            });
+          } catch (e) {}
           function applyBranding(live){
             (D.teams||[]).forEach(function(t){var fresh=live.teams.find(function(x){return String(x.team_id)===String(t.team_id);});if(fresh)Object.assign(t,fresh);});
             D.lineup_series_settings=live.settings;
