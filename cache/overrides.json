@@ -12,6 +12,18 @@
       "till_year": 2025,
       "event": "transfer",
       "note": "Announced Dec 2026; add the real contract in the Dashboard"
+    },
+    {
+      "entity_type": "driver",
+      "entity_name": "Jacob Vavro",
+      "series": "F1",
+      "team_id": 1,
+      "team_key": "red_bull",
+      "role": "Driving",
+      "from_year": 2025,
+      "till_year": 2025,
+      "event": "transfer",
+      "note": "Announced Dec 2026; add the real contract in the Dashboard"
     }
   ],
   "driver_cars": [
@@ -21,6 +33,16 @@
       "team_key": "stake_sauber",
       "team_name": "Stake Sauber",
       "driver_name": "Lily Wiśniewska",
+      "seat": 1,
+      "from_year": 2025,
+      "till_year": 2025
+    },
+    {
+      "series": "F1",
+      "team_id": 1,
+      "team_key": "red_bull",
+      "team_name": "Red Bull",
+      "driver_name": "Jacob Vavro",
       "seat": 1,
       "from_year": 2025,
       "till_year": 2025
